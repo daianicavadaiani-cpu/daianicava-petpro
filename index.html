@@ -3,10 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Daiani Cava PetPro - Pedidos</title>
+<title>Daiani Cava PetPro · Indústrias Pet – Orçamentos</title>
 <meta name="claude:search" content="Catálogo B2B de pedidos para lojistas e distribuidores do mercado pet, com área de marca própria. Abre com uma capa azul-marinho e dourado; o cliente escolhe a indústria e a tabela, monta o pedido com foto, código e preço e envia pelo WhatsApp, ou simula e pede proposta de private label por categoria.">
-<meta property="og:title" content="PetPro Pedidos">
-<meta property="og:description" content="Faça seu pedido das indústrias representadas por Daiani Cava.">
+<meta name="description" content="Orçamentos e pedidos direto das indústrias pet: PlastPet, Great Pets, Pet Clean, Papaya, Bem Nutrição e mais. Atacado, distribuição e marca própria.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://daianicava-petpro.netlify.app/">
+<meta property="og:site_name" content="Daiani Cava PetPro">
+<meta property="og:title" content="Daiani Cava PetPro · Indústrias Pet – Orçamentos">
+<meta property="og:description" content="Monte seu orçamento direto das indústrias pet. Atacado, distribuição e marca própria.">
+<meta property="og:image" content="https://daianicava-petpro.netlify.app/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://daianicava-petpro.netlify.app/og.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a1a33">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PetPro">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -93,6 +104,9 @@ main{padding:20px 0}
 .rep .go{font-weight:600;color:var(--c)}
 .lead{margin:4px 0 16px;font-size:17px}
 </style>
+<div id="inst" class="inst" hidden><div class="wrap instin"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3v11m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Instale o PetPro</b> e faça seus pedidos direto da tela inicial, sem perder o link.</span><button type="button" class="btn y" id="instBtn">Instalar app</button><button type="button" class="instx" id="instX" aria-label="Fechar">×</button></div></div>
+<div id="instHow" class="inst" hidden><div class="wrap instin"><span id="instTxt"></span><button type="button" class="instx" id="instHowX" aria-label="Fechar">×</button></div></div>
+<style>.inst{background:#fff7e0;color:#3d2e05;border-bottom:1px solid #ecd9a0}.inst[hidden]{display:none}.instin{display:flex;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px;font-size:14px}.instin span{flex:1}.instin .btn{padding:8px 14px;white-space:nowrap}.instx{background:none;border:0;font-size:24px;line-height:1;color:inherit;padding:0 4px}</style>
 <main class="wrap">
 <section class="view" id="v-industrias">
  <style>
@@ -379,6 +393,8 @@ const KCAT="Kits e-commerce";
 /* múltiplos de venda (caixa master) por indústria e código: o cliente só compra em múltiplos */
 const MULT={greatpets:{}};
 PROD.forEach(p=>{const m=(MULT[p.i]||{})[p.c];if(m>1)p.m=m});
+/* código da indústria: só os códigos internos criados para itens de proposta (T01, B01, BQ-, KADI-) não são enviados */
+const realCod=p=>!/^(T\d\d|B\d\d|BQ-|KADI-)/.test(p.c);
 const CACAT="⭐ Mais vendidos";
 const CURVA={
  plastpet:new Set([...range(6390,6414),...range(6368,6388),"6399",...range(2130,2149),...range(2052,2063),"2000","2099","2100","2101","2102","2120","1424","2064","2065","5001","5002","5003","5004","5019","5020","5021","5022","5071","5072",...range(1378,1397),"6523","6524","6525","1502","1503","3001","3008","3015","3022","3029"]),
@@ -495,8 +511,8 @@ function renderInd(){
  const kitsOn=cat===KCAT;
  const rows=ps.map(p=>{const q=cart[p.k]||0;
   return `<tr class="${q?"has":""}" data-row="${p.k}"><td class="img">${p.sp?pic(p,72,"ph"):`<span class="ph no">${esc(p.g)}</span>`}</td>
-  <td class="cod">${esc(p.c.startsWith("T")||p.c.startsWith("B")?"—":p.c)}</td>
-  <td><b>${esc(p.n)}</b><span class="desc">${p.c.match(/^\d/)?`<span class="mob">Cód. ${esc(p.c)} · </span>`:""}${esc(p.e)}${p.u>1&&!isPct(p)?` · caixa c/ ${p.u}`:""}${p.d?` · ${esc(p.d)}`:""}${p.m>1?` · <b>múltiplo de ${p.m} un.</b>`:""}${p.mq?` · <b>mín. ${p.mq.toLocaleString("pt-BR")} un.</b>`:""}</span></td>
+  <td class="cod">${esc(realCod(p)?p.c:"—")}</td>
+  <td><b>${esc(p.n)}</b><span class="desc">${realCod(p)?`<span class="mob">Cód. ${esc(p.c)} · </span>`:""}${esc(p.e)}${p.u>1&&!isPct(p)?` · caixa c/ ${p.u}`:""}${p.d?` · ${esc(p.d)}`:""}${p.m>1?` · <b>múltiplo de ${p.m} un.</b>`:""}${p.mq?` · <b>mín. ${p.mq.toLocaleString("pt-BR")} un.</b>`:""}</span></td>
   <td class="r" data-prc="${p.k}">${brl(p.p)}<span class="desc">${p.u>1?`${unid(p)} ${brl(p.p*p.u)}`:"por un."}</span></td>
   <td class="qt r">${stepper(p.k)}<span class="r" data-sub="${p.k}">${qtyTxt(p,q)}</span></td></tr>`}).join("");
  $("#ind").innerHTML=`<a class="back" href="#industrias">← Indústrias</a>
@@ -572,7 +588,7 @@ function renderCart(){
  const gs=groups();
  if(!gs.length){$("#cart").innerHTML=`<div class="empty">Seu pedido está vazio. <a href="#industrias">Escolher uma indústria</a></div>`;$("#fin").hidden=true;return}
  $("#cart").innerHTML=gs.map(g=>`<div class="grp"><h3>${esc(fullName(g.ind))}</h3><p class="small" style="margin:0">Tabela ${esc(g.t.n)} · <a href="#${g.ind.id}">editar itens</a></p>
-  ${g.it.map(x=>`<div class="line"><span style="display:flex;gap:10px;align-items:center">${x.sp?pic(x,52,"ph"):""}<span>${esc(x.n)}<br><span class="small">${x.c.match(/^\d/)?"Cód. "+esc(x.c)+" · ":""}${esc(x.e)}${x.u>1&&!isPct(x)?" · cx c/ "+x.u:""} · ${brl(x.p)}/un.<br>${x.q} ${unid(x)} = <b>${brl(x.v)}</b></span></span></span>${stepper(x.k)}</div>`).join("")}
+  ${g.it.map(x=>`<div class="line"><span style="display:flex;gap:10px;align-items:center">${x.sp?pic(x,52,"ph"):""}<span>${esc(x.n)}<br><span class="small">${realCod(x)?"Cód. "+esc(x.c)+" · ":""}${esc(x.e)}${x.u>1&&!isPct(x)?" · cx c/ "+x.u:""} · ${brl(x.p)}/un.<br>${x.q} ${unid(x)} = <b>${brl(x.v)}</b></span></span></span>${stepper(x.k)}</div>`).join("")}
   ${g.fr?`<div class="line"><span>Observações: ${esc(g.fr)}</span></div>`:""}
   ${g.it.length?`<div class="box">Subtotal: <b>${brl(g.tot)}</b><br>Frete: ${esc(g.t.frete)} · Pagamento: ${esc(g.t.pag)}<br>${minState(g.ind,g.t)}</div>`:""}
   ${/FOB/i.test(g.t.frete)?fobHTML(g.ind.id+"-"+g.t.id):""}
@@ -593,8 +609,8 @@ function texto(num){
  if(cli)L.push(`Cliente: ${cli.raz}`,`CNPJ: ${cli.cnpj}${cli.ie?" · IE: "+cli.ie:""}`,`Comprador: ${cli.ctt} · ${cli.tel}${cli.eml?" · "+cli.eml:""}`,`Cidade: ${cli.cid}/${cli.uf}`);
  let total=0;
  groups().forEach(g=>{
-  L.push("",`*— ${fullName(g.ind).toUpperCase()} · Tabela ${g.t.n} —*`);
-  g.it.forEach(x=>L.push(`${x.q} ${unid(x)} × ${x.c.match(/^\d/)?"["+x.c+"] ":""}${x.n} ${x.e}${x.u>1&&!isPct(x)?" (cx c/ "+x.u+")":""} — ${brl(x.p)}/un. = ${brl(x.v)}`));
+  L.push("",`*— ${fullName(g.ind).toUpperCase()} · ${/^tabela/i.test(g.t.n)?"":"Tabela "}${g.t.n} —*`);
+  g.it.forEach(x=>L.push(`${x.q} ${unid(x)} × ${realCod(x)?"["+x.c+"] ":""}${x.n} ${x.e}${x.u>1&&!isPct(x)?" (cx c/ "+x.u+")":""} — ${brl(x.p)}/un. = ${brl(x.v)}`));
   if(g.fr)L.push(`Observações: ${g.fr}`);
   if(g.it.length){L.push(`Subtotal: ${brl(g.tot)}`);total+=g.tot}
   const o=ob[g.ind.id+"-"+g.t.id];if(o)L.push(`Obs.: ${o}`);
@@ -707,6 +723,25 @@ function renderMP(){
 $("#ifil").addEventListener("click",e=>{const b=e.target.closest("[data-if]");if(!b)return;ifil=b.dataset.if;document.querySelectorAll("#ifil .chip").forEach(c=>c.classList.toggle("on",c===b));renderReps()});
 renderReps();renderHero();whoUpd();go();
 }
+</script>
+<script>
+/* app instalável (PWA): botão "Instalar app" e instruções para iPhone */
+(()=>{const st=matchMedia("(display-mode: standalone)").matches||navigator.standalone;let ev=null;
+ const ls=k=>{try{return localStorage.getItem(k)}catch(_){return null}},ss=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
+ if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+ if(st||ls("pp_inst_x"))return;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),bar=document.getElementById("inst"),how=document.getElementById("instHow");
+ addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;bar.hidden=false});
+ if(ios)bar.hidden=false;
+ setTimeout(()=>{if(!ev&&!ios&&!st)bar.hidden=false},2500);
+ document.getElementById("instBtn").onclick=async()=>{
+  if(ev){ev.prompt();const r=await ev.userChoice;ev=null;bar.hidden=true;if(r.outcome==="accepted")ss("pp_inst_x","1");return}
+  bar.hidden=true;how.hidden=false;
+  document.getElementById("instTxt").innerHTML=ios?"<b>No iPhone:</b> toque em <b>Compartilhar</b> (quadrado com seta, embaixo) e depois em <b>Adicionar à Tela de Início</b>.":"<b>Para instalar:</b> abra o menu <b>⋮</b> do navegador e toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>. No computador, use o ícone de instalar na barra de endereço ou salve nos favoritos (Ctrl+D).";};
+ document.getElementById("instX").onclick=()=>{bar.hidden=true;ss("pp_inst_x","1")};
+ document.getElementById("instHowX").onclick=()=>{how.hidden=true;ss("pp_inst_x","1")};
+ addEventListener("appinstalled",()=>{bar.hidden=true;how.hidden=true;ss("pp_inst_x","1")});
+})();
 </script>
 </body>
 </html>
