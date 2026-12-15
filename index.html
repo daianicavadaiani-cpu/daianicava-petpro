@@ -375,6 +375,12 @@ const FAZ={plastpet:"Comedouros, transporte e casinhas",greatpets:"Areias, tapet
 const PROD = JSON.parse(document.getElementById("prod").textContent).map((x,k)=>({d:"",mq:0,m:1,...x,k:x.i+"-"+x.t+"-"+x.c+"-"+k}));
 const KITS = JSON.parse(document.getElementById("kits").textContent); /* kits sugeridos Pet Clean (planilha Sugestivo de Kits para E-commerce) */
 const KCAT="Kits e-commerce";
+/* produtos curva A (mais vendidos) por indústria, por código: aparecem primeiro ao abrir a indústria */
+const CACAT="⭐ Mais vendidos";
+const CURVA={
+ plastpet:new Set([...range(6390,6414),...range(6368,6388),"6399",...range(2130,2149),...range(2052,2063),"2000","2099","2100","2101","2102","2120","1424","2064","2065","5001","5002","5003","5004","5019","5020","5021","5022","5071","5072",...range(1378,1397),"6523","6524","6525","1502","1503","3001","3008","3015","3022","3029"]),
+ greatpets:new Set(["AM01100","AM01200","AM03100","TF0003","TF0004","TF0005","TH02307","US01307","SL01118","SL02118"])};
+function range(a,b){const r=[];for(let i=a;i<=b;i++)r.push(String(i));return r}
 /* ================== fim da configuração ================== */
 
 const UFS="AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" ");
@@ -411,7 +417,7 @@ function go(){
  if(h==="representadas")v="industrias";
  if(h==="marca-propria")v="marca";
  if(h==="lista"){v="industrias";setTimeout(()=>$("#lista").scrollIntoView({behavior:"smooth"}),50)}
- if(IND.some(x=>x.id===h)){if(!cur||cur.id!==h)cat="";cur=indOf(h);v="industria"}
+ if(IND.some(x=>x.id===h)){if(!cur||cur.id!==h)cat=null;cur=indOf(h);v="industria"}
  if(!views.includes(v)||v==="industria"&&!cur)v=cli?"industrias":"cadastro";
  views.forEach(x=>$("#v-"+x).classList.toggle("on",x===v));
  document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.dataset.v===(v==="industria"?"industrias":v)));
@@ -479,8 +485,10 @@ function qtyTxt(p,q){return q?`${q} ${unid(p)} · ${brl(lineVal(p,q))}`:""}
 function renderInd(){
  applyTiers();
  const ind=cur,t=tabOf(ind),all=PROD.filter(p=>p.i===ind.id&&p.t===t.id);
- const cats=[...new Set(all.map(p=>p.g))];if(ind.id==="petclean"&&t.id!=="terc")cats.unshift(KCAT);if(!cats.includes(cat))cat="";
- const ps=all.filter(p=>!cat||p.g===cat);
+ const cats=[...new Set(all.map(p=>p.g))];if(ind.id==="petclean"&&t.id!=="terc")cats.unshift(KCAT);
+ const CA=CURVA[ind.id],hasCA=!!CA&&all.some(p=>CA.has(p.c));if(hasCA)cats.unshift(CACAT);
+ if(cat===null)cat=hasCA?CACAT:"";if(!cats.includes(cat))cat="";
+ const ps=cat===CACAT?all.filter(p=>CA.has(p.c)):all.filter(p=>!cat||p.g===cat);
  const kitsOn=cat===KCAT;
  const rows=ps.map(p=>{const q=cart[p.k]||0;
   return `<tr class="${q?"has":""}" data-row="${p.k}"><td class="img">${p.sp?pic(p,72,"ph"):`<span class="ph no">${esc(p.g)}</span>`}</td>
@@ -494,7 +502,7 @@ function renderInd(){
  <div class="pol"><div><b>Tabela</b>${esc(t.n)}</div><div><b>Pedido mínimo</b>${t.minUn?t.minUn+" "+(t.unN||"un"):t.minKg?(t.minKg/1000).toLocaleString("pt-BR")+" t (batida)":t.min?brl(t.min):(all.some(p=>p.mq)?"Partida mínima por item":"Sob consulta")}</div><div><b>Frete</b>${esc(t.frete)}</div><div><b>Pagamento</b>${esc(t.pag)}</div><div><b>Faturamento</b>${esc(ind.fat)}</div><div><b>Origem</b>${esc(ind.orig)}</div></div>
  ${t.note||ind.terc?`<p class="small" style="margin:-4px 0 12px">${esc(t.note||ind.terc)}</p>`:""}
  <input class="search" id="q" type="search" placeholder="Buscar por produto ou código" aria-label="Buscar">
- ${cats.length>1?`<div class="tsel" style="margin-bottom:12px">${["",...cats].map(c=>`<button type="button" class="chip${c===cat?" on":""}" data-cat="${esc(c)}">${c?esc(c):"Todos"}</button>`).join("")}</div>`:""}
+ ${cats.length>1?`<div class="tsel" style="margin-bottom:12px">${(hasCA?[CACAT,"",...cats.slice(1)]:["",...cats]).map(c=>`<button type="button" class="chip${c===cat?" on":""}" data-cat="${esc(c)}">${c?esc(c):"Todos"}</button>`).join("")}</div>`:""}
  ${kitsOn?kitsHTML(t):`<table class="t"><thead><tr><th>Foto</th><th>Código</th><th>Produto</th><th class="r">Preço un.</th><th class="r">Qtd. · total</th></tr></thead><tbody id="rows">${rows}</tbody></table>`}
  <p class="small">${all.some(p=>p.u>1)?"Preço por unidade; produtos em caixa são pedidos em caixas fechadas. ":""}Valores confirmados pela representante no fechamento do pedido.</p>
  <label for="fr">Observações para ${esc(ind.n)}</label><textarea class="in" id="fr" data-free="${ind.id}">${esc(free[ind.id]||"")}</textarea>
@@ -526,7 +534,7 @@ document.addEventListener("click",e=>{
  const b=e.target.closest("button[data-d]");
  if(b){const p=byK.get(b.dataset.k),c=cart[p.k]||0,d=+b.dataset.d;
   let q=c+d*(p.m||1); if(d<0&&p.mq&&q<p.mq)q=0; setQ(p.k,q);return}
- const t=e.target.closest("[data-tab]");if(t&&cur){tsel[cur.id]=t.dataset.tab;save();cat="";renderInd();return}
+ const t=e.target.closest("[data-tab]");if(t&&cur){tsel[cur.id]=t.dataset.tab;save();cat=null;renderInd();return}
  const c=e.target.closest("[data-cat]");if(c&&cur){cat=c.dataset.cat;renderInd();return}
  const kb=e.target.closest("[data-kit]");if(kb&&cur){kitParts(KITS[+kb.dataset.kit],tabOf(cur)).forEach(p=>{cart[p.k]=(cart[p.k]||0)+1});save();updSum();updCount();kb.textContent="Adicionado ✓";setTimeout(()=>{kb.textContent="Adicionar"},1500)}
 });
