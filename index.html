@@ -46,7 +46,7 @@ button{cursor:pointer}a{color:var(--c)}
 #capa.off{opacity:0;visibility:hidden}
 #capa::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(201,162,74,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(201,162,74,.07) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(circle at 50% 40%,#000,transparent 70%);mask-image:radial-gradient(circle at 50% 40%,#000,transparent 70%);pointer-events:none}
 .cin{position:relative;max-width:440px;width:100%}
-.cin svg{width:128px;height:128px;filter:drop-shadow(0 14px 30px rgba(0,0,0,.5))}
+.cin svg{width:96px;height:96px;filter:drop-shadow(0 14px 30px rgba(0,0,0,.5))}
 .cwm{margin:16px 0 4px;font:800 36px/1 Sora,sans-serif;letter-spacing:.3em;padding-left:.3em}.cwm i{font-style:normal;color:var(--gold2)}
 .ctag{font:600 11px Inter,sans-serif;letter-spacing:.3em;color:#c9d3e6}
 .crule{width:64px;height:2px;margin:18px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
@@ -55,6 +55,11 @@ button{cursor:pointer}a{color:var(--c)}
 .cbt button{min-height:52px;border-radius:12px;font-weight:700;font-size:16px;border:0}
 .cbt .g1{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1b1406}
 .cbt .g2{background:transparent;color:#fff;border:1px solid rgba(233,205,133,.55)}
+.crep{display:flex;align-items:center;gap:14px;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(233,205,133,.3);border-radius:16px;padding:12px 14px;margin:0 0 20px}
+.crep img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--gold2);box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.crep b{display:block;font:700 17px/1.2 Sora,sans-serif;color:#fff}.crep span{display:block;font-size:13px;color:#dbe3f1;line-height:1.35;margin-top:3px}
+.falar{position:fixed;right:14px;bottom:86px;z-index:7;display:flex;align-items:center;gap:8px;background:#128c4a;color:#fff;text-decoration:none;border-radius:99px;padding:5px 14px 5px 5px;font:600 14px Inter,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.falar img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #fff}
 .cfoot{margin-top:26px;font-size:11px;letter-spacing:.14em;color:#8a9bb8}
 </style>
 <div id="capa" role="dialog" aria-label="PetPro Pedidos">
@@ -62,7 +67,7 @@ button{cursor:pointer}a{color:var(--c)}
   <div class="cwm">PET<i>PRO</i></div>
   <div class="ctag">PEDIDOS B2B · INDÚSTRIAS PET</div>
   <div class="crule"></div>
-  <p class="csub">Compre direto das indústrias ou crie a sua marca própria,<br>com a assessoria de Daiani Cava.</p>
+  <div class="crep"><img src="img/daiani.jpg" alt="Daiani Cava"><div><b>Daiani Cava</b><span>Representante comercial · mais de 10 anos no mercado pet. Atacado, distribuição e marca própria, com atendimento direto comigo.</span></div></div>
   <div class="cbt"><button type="button" class="g1" data-capa="industrias">Indústrias – Orçamentos</button><button type="button" class="g2" data-capa="marca-propria">★ Produtos para Marca Própria</button></div>
   <div class="cfoot">ATACADO · DISTRIBUIÇÃO · MARCA PRÓPRIA · MARKETPLACES</div>
  </div>
@@ -107,6 +112,7 @@ main{padding:20px 0}
 <div id="inst" class="inst" hidden><div class="wrap instin"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3v11m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Instale o PetPro</b> e faça seus pedidos direto da tela inicial, sem perder o link.</span><button type="button" class="btn y" id="instBtn">Instalar app</button><button type="button" class="instx" id="instX" aria-label="Fechar">×</button></div></div>
 <div id="instHow" class="inst" hidden><div class="wrap instin"><span id="instTxt"></span><button type="button" class="instx" id="instHowX" aria-label="Fechar">×</button></div></div>
 <style>.inst{background:#fff7e0;color:#3d2e05;border-bottom:1px solid #ecd9a0}.inst[hidden]{display:none}.instin{display:flex;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px;font-size:14px}.instin span{flex:1}.instin .btn{padding:8px 14px;white-space:nowrap}.instx{background:none;border:0;font-size:24px;line-height:1;color:inherit;padding:0 4px}</style>
+<a class="falar" id="falar" href="https://wa.me/5514998050765?text=Ol%C3%A1%2C%20Daiani!%20Vim%20pelo%20app%20PetPro." target="_blank" rel="noopener"><img src="img/daiani.jpg" alt="">Falar com a Daiani</a>
 <main class="wrap">
 <section class="view" id="v-industrias">
  <style>
@@ -161,7 +167,7 @@ main{padding:20px 0}
   <h1>Compre direto das <em>indústrias pet</em>, em um único pedido.</h1>
   <p class="sub">Tabelas oficiais, fotos de cada produto, pedido mínimo e frete à vista. Revenda, distribuição e marca própria com quem vive o mercado pet há mais de 10 anos.</p>
   <div class="gs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="gq" type="search" placeholder="Busque em todas as indústrias: produto ou código" aria-label="Buscar em todas as indústrias" autocomplete="off"><div class="gres" id="gres" hidden></div></div>
-  <div class="hcta"><a class="btn p" href="#lista">Ver indústrias</a><a class="btn o" href="#marca-propria">★ Criar minha marca</a><a class="btn o" href="#cadastro" id="hcad">Fazer cadastro</a><button class="btn o" type="button" id="hrep" hidden>↻ Repetir último pedido</button></div>
+  <div class="hcta"><a class="btn p" href="#lista">Indústrias – Orçamentos</a><a class="btn o" href="#marca-propria">★ Produtos para Marca Própria</a><a class="btn o" href="#cadastro" id="hcad">Fazer cadastro</a><button class="btn o" type="button" id="hrep" hidden>↻ Repetir último pedido</button></div>
   <div class="sig"><span class="av">DC</span><div><b>Daiani Cava | PetPro</b><span>Estratégia Comercial &amp; Performance em E-commerce e Atacado · Private Label · Marketplaces</span></div></div>
  </div>
  <div class="hright"><div class="emb" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="hgG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d58f"/><stop offset=".55" stop-color="#c9a24a"/><stop offset="1" stop-color="#9c7a2c"/></linearGradient><linearGradient id="hgN2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d3a6b"/><stop offset="1" stop-color="#081630"/></linearGradient></defs><path d="M60 4 108 31v58L60 116 12 89V31Z" fill="url(#hgN2)" stroke="url(#hgG2)" stroke-width="4"/><path d="M60 15 98 37v46L60 105 22 83V37Z" fill="none" stroke="url(#hgG2)" stroke-width="1.2" opacity=".55"/><g fill="url(#hgG2)"><path d="M60 52c-9 0-19 11-19 21 0 6 4 9 9 9 4 0 6-2 10-2s6 2 10 2c5 0 9-3 9-9 0-10-10-21-19-21Z"/><ellipse cx="44" cy="47" rx="5.8" ry="7.6" transform="rotate(-18 44 47)"/><ellipse cx="54.5" cy="38.5" rx="5.8" ry="7.8" transform="rotate(-5 54.5 38.5)"/><ellipse cx="65.5" cy="38.5" rx="5.8" ry="7.8" transform="rotate(5 65.5 38.5)"/><ellipse cx="76" cy="47" rx="5.8" ry="7.6" transform="rotate(18 76 47)"/></g></svg></div><div class="panel">
