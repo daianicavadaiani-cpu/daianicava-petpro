@@ -52,7 +52,7 @@ button{cursor:pointer}a{color:var(--c)}
   <div class="ctag">PEDIDOS B2B · INDÚSTRIAS PET</div>
   <div class="crule"></div>
   <p class="csub">Compre direto das indústrias ou crie a sua marca própria,<br>com a assessoria de Daiani Cava.</p>
-  <div class="cbt"><button type="button" class="g1" data-capa="industrias">Fazer pedido</button><button type="button" class="g2" data-capa="marca-propria">★ Criar minha marca própria</button></div>
+  <div class="cbt"><button type="button" class="g1" data-capa="industrias">Indústrias – Orçamentos</button><button type="button" class="g2" data-capa="marca-propria">★ Produtos para Marca Própria</button></div>
   <div class="cfoot">ATACADO · DISTRIBUIÇÃO · MARCA PRÓPRIA · MARKETPLACES</div>
  </div>
 </div>
@@ -376,6 +376,9 @@ const PROD = JSON.parse(document.getElementById("prod").textContent).map((x,k)=>
 const KITS = JSON.parse(document.getElementById("kits").textContent); /* kits sugeridos Pet Clean (planilha Sugestivo de Kits para E-commerce) */
 const KCAT="Kits e-commerce";
 /* produtos curva A (mais vendidos) por indústria, por código: aparecem primeiro ao abrir a indústria */
+/* múltiplos de venda (caixa master) por indústria e código: o cliente só compra em múltiplos */
+const MULT={greatpets:{}};
+PROD.forEach(p=>{const m=(MULT[p.i]||{})[p.c];if(m>1)p.m=m});
 const CACAT="⭐ Mais vendidos";
 const CURVA={
  plastpet:new Set([...range(6390,6414),...range(6368,6388),"6399",...range(2130,2149),...range(2052,2063),"2000","2099","2100","2101","2102","2120","1424","2064","2065","5001","5002","5003","5004","5019","5020","5021","5022","5071","5072",...range(1378,1397),"6523","6524","6525","1502","1503","3001","3008","3015","3022","3029"]),
@@ -493,7 +496,7 @@ function renderInd(){
  const rows=ps.map(p=>{const q=cart[p.k]||0;
   return `<tr class="${q?"has":""}" data-row="${p.k}"><td class="img">${p.sp?pic(p,72,"ph"):`<span class="ph no">${esc(p.g)}</span>`}</td>
   <td class="cod">${esc(p.c.startsWith("T")||p.c.startsWith("B")?"—":p.c)}</td>
-  <td><b>${esc(p.n)}</b><span class="desc">${p.c.match(/^\d/)?`<span class="mob">Cód. ${esc(p.c)} · </span>`:""}${esc(p.e)}${p.u>1&&!isPct(p)?` · caixa c/ ${p.u}`:""}${p.d?` · ${esc(p.d)}`:""}${p.mq?` · <b>mín. ${p.mq.toLocaleString("pt-BR")} un.</b>`:""}</span></td>
+  <td><b>${esc(p.n)}</b><span class="desc">${p.c.match(/^\d/)?`<span class="mob">Cód. ${esc(p.c)} · </span>`:""}${esc(p.e)}${p.u>1&&!isPct(p)?` · caixa c/ ${p.u}`:""}${p.d?` · ${esc(p.d)}`:""}${p.m>1?` · <b>múltiplo de ${p.m} un.</b>`:""}${p.mq?` · <b>mín. ${p.mq.toLocaleString("pt-BR")} un.</b>`:""}</span></td>
   <td class="r" data-prc="${p.k}">${brl(p.p)}<span class="desc">${p.u>1?`${unid(p)} ${brl(p.p*p.u)}`:"por un."}</span></td>
   <td class="qt r">${stepper(p.k)}<span class="r" data-sub="${p.k}">${qtyTxt(p,q)}</span></td></tr>`}).join("");
  $("#ind").innerHTML=`<a class="back" href="#industrias">← Indústrias</a>
@@ -520,7 +523,7 @@ function updSum(){
  $("#sum").innerHTML=`<div><b>${n} ${n===1?"item":"itens"}</b> · ${n?brl(tot):"—"} <span class="small">(${esc(t.n)})</span><div>${minState(cur,t)}</div></div><a class="btn p" href="#carrinho">Ver pedido</a>`;
 }
 function setQ(k,q){
- const p=byK.get(k);q=Math.max(0,Math.floor(+q||0));
+ const p=byK.get(k);q=Math.max(0,Math.floor(+q||0));if(q&&p.m>1&&q%p.m)q=Math.ceil(q/p.m)*p.m;
  if(q&&p.mq&&q<p.mq)q=p.mq;
  if(q)cart[k]=q;else delete cart[k];save();
  document.querySelectorAll(`input[data-k="${k}"]`).forEach(i=>i.value=cart[k]||"");
@@ -542,7 +545,7 @@ document.addEventListener("change",e=>{const i=e.target.closest("input[data-k]")
 document.addEventListener("input",e=>{
  if(e.target.id==="q"){const t=e.target.value.trim().toLowerCase();document.querySelectorAll("#rows tr").forEach(r=>{r.hidden=t&&!r.textContent.toLowerCase().includes(t)})}
  const f=e.target.closest("[data-free]");if(f){free[f.dataset.free]=f.value;save();updCount()}
- const o=e.target.closest("[data-ob]");if(o){ob[o.dataset.ob]=o.value;save();updWa()}
+ const o=e.target.closest("[data-ob]");if(o){ob[o.dataset.ob]=o.value;save();updWa();if(o.type==="radio")renderCart()}
 });
 
 /* ---------- carrinho / pedido ---------- */
@@ -572,12 +575,19 @@ function renderCart(){
   ${g.it.map(x=>`<div class="line"><span style="display:flex;gap:10px;align-items:center">${x.sp?pic(x,52,"ph"):""}<span>${esc(x.n)}<br><span class="small">${x.c.match(/^\d/)?"Cód. "+esc(x.c)+" · ":""}${esc(x.e)}${x.u>1&&!isPct(x)?" · cx c/ "+x.u:""} · ${brl(x.p)}/un.<br>${x.q} ${unid(x)} = <b>${brl(x.v)}</b></span></span></span>${stepper(x.k)}</div>`).join("")}
   ${g.fr?`<div class="line"><span>Observações: ${esc(g.fr)}</span></div>`:""}
   ${g.it.length?`<div class="box">Subtotal: <b>${brl(g.tot)}</b><br>Frete: ${esc(g.t.frete)} · Pagamento: ${esc(g.t.pag)}<br>${minState(g.ind,g.t)}</div>`:""}
+  ${/FOB/i.test(g.t.frete)?fobHTML(g.ind.id+"-"+g.t.id):""}
   <label for="ob-${g.ind.id}-${g.t.id}">Observação para ${esc(g.ind.n)}</label><input class="in" id="ob-${g.ind.id}-${g.t.id}" data-ob="${g.ind.id}-${g.t.id}" value="${esc(ob[g.ind.id+"-"+g.t.id]||"")}"></div>`).join("");
  $("#fin").hidden=false;
  $("#cliTxt").innerHTML=cli?`Pedido de <b>${esc(cli.raz)}</b> · CNPJ ${esc(cli.cnpj)} · <a href="#cadastro">alterar</a>`:`<span class="wn">Faça seu cadastro antes de enviar.</span> <a href="#cadastro">Cadastrar agora</a>`;
  updWa();
 }
 $("#obs").addEventListener("input",updWa);$("#ent").addEventListener("input",updWa);$("#hor").addEventListener("input",updWa);$("#mp").addEventListener("change",updWa);
+function fobHTML(k){const op=ob[k+"|fob"]||"";
+ return `<div class="box" style="margin-top:8px"><b>Frete FOB · transporte</b><br>
+ <label class="chk"><input type="radio" name="fob-${k}" data-ob="${k}|fob" value="propria"${op==="propria"?" checked":""}> Tenho transportadora própria ou parceira</label>
+ ${op==="propria"?`<input class="in" data-ob="${k}|tr" placeholder="Nome e contato da transportadora" value="${esc(ob[k+"|tr"]||"")}">`:""}
+ <label class="chk"><input type="radio" name="fob-${k}" data-ob="${k}|fob" value="cotar"${op==="cotar"?" checked":""}> Quero cotação com parceiro logístico da indústria</label></div>`}
+function fobTxt(k){const op=ob[k+"|fob"];if(op==="propria")return "Frete FOB: transportadora própria/parceira"+(ob[k+"|tr"]?" – "+ob[k+"|tr"]:"");if(op==="cotar")return "Frete FOB: solicita cotação com parceiro da indústria";return ""}
 function texto(num){
  const L=[`*PEDIDO PetPro ${num}*`];
  if(cli)L.push(`Cliente: ${cli.raz}`,`CNPJ: ${cli.cnpj}${cli.ie?" · IE: "+cli.ie:""}`,`Comprador: ${cli.ctt} · ${cli.tel}${cli.eml?" · "+cli.eml:""}`,`Cidade: ${cli.cid}/${cli.uf}`);
@@ -588,6 +598,7 @@ function texto(num){
   if(g.fr)L.push(`Observações: ${g.fr}`);
   if(g.it.length){L.push(`Subtotal: ${brl(g.tot)}`);total+=g.tot}
   const o=ob[g.ind.id+"-"+g.t.id];if(o)L.push(`Obs.: ${o}`);
+  if(/FOB/i.test(g.t.frete)){const f=fobTxt(g.ind.id+"-"+g.t.id);L.push(f||"Frete FOB: transporte a definir")}
  });
  if(total)L.push("",`*Total do pedido: ${brl(total)}*`);
  const o=$("#obs").value.trim();if(o)L.push("",`Observações gerais: ${o}`);
