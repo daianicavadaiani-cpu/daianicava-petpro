@@ -391,7 +391,7 @@ const KITS = JSON.parse(document.getElementById("kits").textContent); /* kits su
 const KCAT="Kits e-commerce";
 /* produtos curva A (mais vendidos) por indústria, por código: aparecem primeiro ao abrir a indústria */
 /* múltiplos de venda (caixa master) por indústria e código: o cliente só compra em múltiplos */
-const MULT={greatpets:{}};
+const MULT={greatpets:{"SL01118":8,"SL02118":8,"BT02200":6,"BT01117":6,"BT0001":4,"BT0002":4,"AM01100":8,"AM01200":8,"AM03100":5,"AM03200":5,"AB25001":8,"AB25002":8,"TF0003":8,"TF0004":8,"DT01100":6,"DT01200":5,"AR0001":4,"TH02307":4,"US30030":4,"US20007":32,"US01308":4,"US21007":32,"US01307":4,"US02307":4,"US02308":4,"TP1030":4,"TP0007":32,"TP0030":10,"TP0100":6,"LU0001":4,"LU0080":24,"SH0060":4,"TF0005":8}};
 PROD.forEach(p=>{const m=(MULT[p.i]||{})[p.c];if(m>1)p.m=m});
 /* código da indústria: só os códigos internos criados para itens de proposta (T01, B01, BQ-, KADI-) não são enviados */
 const realCod=p=>!/^(T\d\d|B\d\d|BQ-|KADI-)/.test(p.c);
