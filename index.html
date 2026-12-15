@@ -638,7 +638,16 @@ function payload(){let total=0;const gs=groups().map(g=>{total+=g.tot;const k=g.
  return{cli,grupos:gs,total:Math.round(total*100)/100,obs:$("#obs").value.trim(),ent:$("#ent").value.trim(),hor:$("#hor").value.trim(),mp:$("#mp").checked}}
 function syncDraft(){if(!cli||!count())return;const d=payload(),sig=JSON.stringify(d);if(sig===draftSig)return;draftSig=sig;clearTimeout(draftT);
  draftT=setTimeout(async()=>{try{const r=await rpc("app_pedido",{p_id:draft&&draft.id||null,d,p_status:"rascunho"});const x=r[0];if(x){draft={id:x.id,num:x.numero};sv("pp_draft",draft);$("#wa").href=`https://wa.me/${WHATS}?text=`+encodeURIComponent(texto(nextNum()))}}catch(_){}},1200)}
-function enviarBanco(){if(!cli)return;const d=payload(),t=texto(nextNum()),id=draft&&draft.id||null;draft=null;draftSig="";sv("pp_draft",null);rpc("app_pedido",{p_id:id,d,p_status:"recebido",p_texto:t}).catch(()=>{})}
+function enviarBanco(){if(!cli)return;const d=payload(),t=texto(nextNum()),id=draft&&draft.id||null;draft=null;draftSig="";sv("pp_draft",null);
+ const job={p_id:id,d,p_status:"recebido",p_texto:t};rpc("app_pedido",job).catch(()=>{const o=ld("pp_outbox",[]);o.push(job);sv("pp_outbox",o)})}
+/* reenvia pedidos que não chegaram ao banco (sem internet na hora) */
+async function flushOutbox(){const o=ld("pp_outbox",[]);if(!o.length)return;const rest=[];for(const j of o){try{await rpc("app_pedido",j)}catch(_){rest.push(j)}}sv("pp_outbox",rest)}
+setTimeout(flushOutbox,1500);addEventListener("online",flushOutbox);
+/* atualiza sozinho quando houver versão nova do app */
+const BUILD="20261215103955";
+async function checkUpd(force){try{const h=await fetch("/?b="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=h.match(/const BUILD="([^"]+)"/);
+ if(m&&m[1]!==BUILD&&m[1]!=="__BUILD__"&&(force||!["carrinho","cadastro"].includes(location.hash.slice(1))))location.reload()}catch(_){}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpd(false)});setInterval(()=>checkUpd(false),5*60000);setTimeout(()=>checkUpd(false),3000);
 function updWa(){$("#wa").href=`https://wa.me/${WHATS}?text=`+encodeURIComponent(texto(nextNum()));syncDraft()}
 $("#wa").addEventListener("click",e=>{
  if(!cli){e.preventDefault();$("#msg").textContent="Faça o cadastro antes de enviar.";return}
