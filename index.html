@@ -341,6 +341,9 @@ textarea.in{min-height:70px;resize:vertical}
    Fontes (08/12/2026): Tabela Pet Clean Redes 2026, Tabela Pet Clean Distribuidor 2026, Tabela Terceirização 2026,
    Tabela Ped. Papaya Pet, Orçamento Terceirização Suplementos Bem, catálogos Pet Clean, Papaya e Bem. */
 const WHATS = "5514998050765";
+/* banco de dados PetPro (Supabase): cadastro e pedidos caem no app de gestão da Daiani */
+const SB_URL="https://htbmrydboujrittxnukz.supabase.co",SB_KEY="sb_publishable_sW1FYz13BwRf-SxWzJ-mLA_a53JbgnB";
+async function rpc(fn,args){const body=JSON.stringify(args);const r=await fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",keepalive:body.length<60000,headers:{apikey:SB_KEY,"Content-Type":"application/json"},body});if(!r.ok)throw new Error(await r.text());return r.json()}
 const FRETE = "CIF até 100 km de Guarulhos";
 const IND = [
  {id:"sonecao",n:"Sonecão",grp:"Cafelândia (SP)",logo:"img/logo-sonecao.jpg",bg:"#e3f4fc",d:"Fábrica de camas e acessórios pet: camas Europa, quadradas, iglus, túneis, colchonetes, cama de gato suspensa, protetores de carro e sofá, bolsas e caixas de transporte.",orig:"Cafelândia (SP)",fat:"15 a 20 dias",terc2:"Personaliza camas e acessórios com a sua marca. Consulte as condições.",
@@ -622,16 +625,23 @@ function texto(num){
  if($("#mp").checked)L.push("","✔ Tenho interesse em marca própria / terceirização.");
  return L.join("\n");
 }
-const nextNum=()=>"#"+String(hist.length+1).padStart(4,"0");
-function updWa(){$("#wa").href=`https://wa.me/${WHATS}?text=`+encodeURIComponent(texto(nextNum()))}
+let draft=ld("pp_draft",null),draftSig="",draftT=0;
+const nextNum=()=>draft&&draft.num?"nº "+draft.num:"#"+String(hist.length+1).padStart(4,"0");
+function payload(){let total=0;const gs=groups().map(g=>{total+=g.tot;const k=g.ind.id+"-"+g.t.id;return{ind:g.ind.id,indNome:fullName(g.ind),tab:g.t.id,tabNome:g.t.n,frete:g.t.frete,obsInd:g.fr||"",obs:ob[k]||"",fob:/FOB/i.test(g.t.frete)?fobTxt(k):"",tot:Math.round(g.tot*100)/100,
+ itens:g.it.map(x=>({c:realCod(x)?x.c:"",n:x.n,e:x.e,q:x.q,un:unid(x),cx:x.u>1&&!isPct(x)?x.u:1,p:x.p,v:Math.round(x.v*100)/100}))}});
+ return{cli,grupos:gs,total:Math.round(total*100)/100,obs:$("#obs").value.trim(),ent:$("#ent").value.trim(),hor:$("#hor").value.trim(),mp:$("#mp").checked}}
+function syncDraft(){if(!cli||!count())return;const d=payload(),sig=JSON.stringify(d);if(sig===draftSig)return;draftSig=sig;clearTimeout(draftT);
+ draftT=setTimeout(async()=>{try{const r=await rpc("app_pedido",{p_id:draft&&draft.id||null,d,p_status:"rascunho"});const x=r[0];if(x){draft={id:x.id,num:x.numero};sv("pp_draft",draft);$("#wa").href=`https://wa.me/${WHATS}?text=`+encodeURIComponent(texto(nextNum()))}}catch(_){}},1200)}
+function enviarBanco(){if(!cli)return;const d=payload(),t=texto(nextNum()),id=draft&&draft.id||null;draft=null;draftSig="";sv("pp_draft",null);rpc("app_pedido",{p_id:id,d,p_status:"recebido",p_texto:t}).catch(()=>{})}
+function updWa(){$("#wa").href=`https://wa.me/${WHATS}?text=`+encodeURIComponent(texto(nextNum()));syncDraft()}
 $("#wa").addEventListener("click",e=>{
  if(!cli){e.preventDefault();$("#msg").textContent="Faça o cadastro antes de enviar.";return}
- hist.unshift({num:nextNum(),dt:new Date().toLocaleString("pt-BR"),cart:{...cart},free:{...free},txt:texto(nextNum())});sv("pp_hist",hist);
+ hist.unshift({num:nextNum(),dt:new Date().toLocaleString("pt-BR"),cart:{...cart},free:{...free},txt:texto(nextNum())});sv("pp_hist",hist);enviarBanco();
  $("#msg").textContent="Pedido aberto no WhatsApp. Confira e toque em enviar. Ele ficou salvo em Meus pedidos.";
  setTimeout(()=>{cart={};free={};ob={};save();updCount();renderCart()},600);
 });
 $("#cp").addEventListener("click",async()=>{
- try{await navigator.clipboard.writeText(texto(nextNum()));$("#msg").textContent="Pedido copiado. Cole no WhatsApp ou e-mail da representante."}
+ try{await navigator.clipboard.writeText(texto(nextNum()));enviarBanco();$("#msg").textContent="Pedido copiado e registrado. Cole no WhatsApp ou e-mail da representante."}
  catch(e){$("#msg").textContent="Não consegui copiar automaticamente neste aparelho."}
 });
 
@@ -672,7 +682,7 @@ $("#cad").addEventListener("submit",e=>{
  if(!cnpjOk(d.cnpj)){$("#cadMsg").textContent="CNPJ inválido. Confira os números.";$("#cnpj").focus();return}
  const miss=["raz","ctt","tel","cid","uf","tip"].find(f=>!d[f]);
  if(miss){$("#cadMsg").textContent="Preencha os campos com *.";$("#"+miss).focus();return}
- cli=d;sv("pp_cli",cli);tsel={};save();whoUpd();$("#cadMsg").textContent="Cadastro salvo.";
+ cli=d;sv("pp_cli",cli);tsel={};save();whoUpd();$("#cadMsg").textContent="Cadastro salvo.";rpc("app_cadastro",{d:cli}).catch(()=>{});
  setTimeout(()=>location.hash=count()?"carrinho":"industrias",500);
 });
 function whoUpd(){$("#who").textContent=cli?cli.raz:"Fazer cadastro"}
