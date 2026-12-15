@@ -67,7 +67,7 @@ button{cursor:pointer}a{color:var(--c)}
   <div class="cwm">PET<i>PRO</i></div>
   <div class="ctag">PEDIDOS B2B · INDÚSTRIAS PET</div>
   <div class="crule"></div>
-  <div class="crep"><img src="img/daiani.jpg" alt="Daiani Cava"><div><b>Daiani Cava</b><span>Representante comercial · mais de 10 anos no mercado pet. Atacado, distribuição e marca própria, com atendimento direto comigo.</span></div></div>
+  <div class="crep"><img src="img/daiani.jpg" alt="Daiani Cava"><div><b>Daiani Cava</b><span>Estratégia Comercial &amp; Performance · Mercado Pet. Conecto lojistas, distribuidores e sellers às principais indústrias pet, com atendimento direto comigo.</span></div></div>
   <div class="cbt"><button type="button" class="g1" data-capa="industrias">Indústrias – Orçamentos</button><button type="button" class="g2" data-capa="marca-propria">★ Produtos para Marca Própria</button></div>
   <div class="cfoot">ATACADO · DISTRIBUIÇÃO · MARCA PRÓPRIA · MARKETPLACES</div>
  </div>
@@ -163,9 +163,9 @@ main{padding:20px 0}
 <div class="hero">
  <div style="position:relative">
   <div class="w3d">PET<i>PRO</i><small>PEDIDOS B2B · MARCA PRÓPRIA</small></div>
-  <span class="eyebrow">Representação comercial · Mercado pet</span>
+  <span class="eyebrow">Daiani Cava · Estratégia Comercial Pet</span>
   <h1>Compre direto das <em>indústrias pet</em>, em um único pedido.</h1>
-  <p class="sub">Tabelas oficiais, fotos de cada produto, pedido mínimo e frete à vista. Revenda, distribuição e marca própria com quem vive o mercado pet há mais de 10 anos.</p>
+  <p class="sub">Tabelas oficiais, fotos de cada produto, pedido mínimo e frete à vista. Revenda, distribuição e marca própria com a curadoria de Daiani Cava.</p>
   <div class="gs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="gq" type="search" placeholder="Busque em todas as indústrias: produto ou código" aria-label="Buscar em todas as indústrias" autocomplete="off"><div class="gres" id="gres" hidden></div></div>
   <div class="hcta"><a class="btn p" href="#lista">Indústrias – Orçamentos</a><a class="btn o" href="#marca-propria">★ Produtos para Marca Própria</a><a class="btn o" href="#cadastro" id="hcad">Fazer cadastro</a><button class="btn o" type="button" id="hrep" hidden>↻ Repetir último pedido</button></div>
   <div class="sig"><span class="av">DC</span><div><b>Daiani Cava | PetPro</b><span>Estratégia Comercial &amp; Performance em E-commerce e Atacado · Private Label · Marketplaces</span></div></div>
@@ -532,7 +532,7 @@ function renderInd(){
  <input class="search" id="q" type="search" placeholder="Buscar por produto ou código" aria-label="Buscar">
  ${cats.length>1?`<div class="tsel" style="margin-bottom:12px">${(hasCA?[CACAT,"",...cats.slice(1)]:["",...cats]).map(c=>`<button type="button" class="chip${c===cat?" on":""}" data-cat="${esc(c)}">${c?esc(c):"Todos"}</button>`).join("")}</div>`:""}
  ${kitsOn?kitsHTML(t):`<table class="t"><thead><tr><th>Foto</th><th>Código</th><th>Produto</th><th class="r">Preço un.</th><th class="r">Qtd. · total</th></tr></thead><tbody id="rows">${rows}</tbody></table>`}
- <p class="small">${all.some(p=>p.u>1)?"Preço por unidade; produtos em caixa são pedidos em caixas fechadas. ":""}Valores confirmados pela representante no fechamento do pedido.</p>
+ <p class="small">${all.some(p=>p.u>1)?"Preço por unidade; produtos em caixa são pedidos em caixas fechadas. ":""}Valores confirmados pela Daiani no fechamento do pedido.</p>
  <label for="fr">Observações para ${esc(ind.n)}</label><textarea class="in" id="fr" data-free="${ind.id}">${esc(free[ind.id]||"")}</textarea>
  <div class="sum" id="sum"></div>`;
  updSum();
@@ -647,7 +647,7 @@ $("#wa").addEventListener("click",e=>{
  setTimeout(()=>{cart={};free={};ob={};save();updCount();renderCart()},600);
 });
 $("#cp").addEventListener("click",async()=>{
- try{await navigator.clipboard.writeText(texto(nextNum()));enviarBanco();$("#msg").textContent="Pedido copiado e registrado. Cole no WhatsApp ou e-mail da representante."}
+ try{await navigator.clipboard.writeText(texto(nextNum()));enviarBanco();$("#msg").textContent="Pedido copiado e registrado. Cole no WhatsApp ou e-mail da Daiani."}
  catch(e){$("#msg").textContent="Não consegui copiar automaticamente neste aparelho."}
 });
 
