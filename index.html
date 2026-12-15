@@ -624,6 +624,20 @@ function cnpjOk(v){
  return dv(12)===+v[12]&&dv(13)===+v[13];
 }
 $("#cnpj").addEventListener("input",e=>e.target.value=fmtCnpj(e.target.value));
+/* preenche razão social, cidade e UF a partir do CNPJ (consulta pública BrasilAPI) */
+let cnpjBusca="";
+$("#cnpj").addEventListener("input",async e=>{
+ const v=e.target.value.replace(/\D/g,"");if(v.length!==14||v===cnpjBusca||!cnpjOk(v))return;cnpjBusca=v;
+ const m=$("#cadMsg");m.textContent="Buscando dados do CNPJ…";
+ try{const r=await fetch("https://brasilapi.com.br/api/cnpj/v1/"+v);if(!r.ok)throw 0;const j=await r.json();
+  const put=(id,val)=>{if(val&&!$("#"+id).value.trim())$("#"+id).value=val};
+  put("raz",j.nome_fantasia?j.nome_fantasia+" ("+j.razao_social+")":j.razao_social);
+  put("cid",(j.municipio||"").toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase()));
+  if(j.uf)$("#uf").value=j.uf;
+  put("eml",(j.email||"").toLowerCase());
+  m.textContent=(j.descricao_situacao_cadastral&&j.descricao_situacao_cadastral!=="ATIVA"?"Atenção: CNPJ com situação "+j.descricao_situacao_cadastral+". ":"")+"Dados preenchidos pelo CNPJ. Confira e complete o nome do comprador e o WhatsApp.";
+ }catch(_){m.textContent="Não encontramos o CNPJ automaticamente. Preencha os dados abaixo."}
+});
 const F=["cnpj","raz","ctt","tel","eml","ie","cid","uf","tip"];
 function fillCad(){if(cli)F.forEach(f=>{if(f!=="tip")$("#"+f).value=cli[f]||""});if(cli){const o=[...$("#tip").options].findIndex(x=>x.text===cli.tipTxt);if(o>0)$("#tip").selectedIndex=o}}
 $("#cad").addEventListener("submit",e=>{
