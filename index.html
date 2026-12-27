@@ -59,14 +59,14 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;
 .tx{position:relative;z-index:5!important}.fd{position:relative;margin-top:16px}.fd input,.fi{width:100%;height:58px;border-radius:14px;border:3px solid var(--gold);background:#fff;padding:0 16px 0 48px;font-size:16.5px;color:var(--ink)}.fd>svg{position:absolute;left:16px;top:18px;width:22px;color:#17386b}
 .sg{position:absolute;z-index:9;left:0;right:0;top:62px;background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 18px 40px #0006;max-height:360px;overflow:auto}.sg:empty{display:none}.sg a,.sg button{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:58px;padding:6px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.25}.sg img{width:54px;height:40px;object-fit:contain}.sg .al{display:block;text-align:center;font-weight:700;color:var(--navy2)}
 .tw2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 12px}.tw2 a{background:linear-gradient(#fff,#e9eff8);color:var(--ink);border-radius:18px;padding:12px;min-height:104px;display:grid;align-content:space-between;box-shadow:0 5px 0 #b9c6da,0 14px 22px #0004;font-size:14px}.tw2 a:active{transform:translateY(4px);box-shadow:0 1px 0 #b9c6da}.tw2 b{font:700 18px/1.15 Sora,Inter,sans-serif;display:block}.tw2 svg{width:32px;color:#8a6414}
-.mk{position:relative;display:flex;align-items:center;gap:12px;min-height:92px;padding:12px 14px;border-radius:18px;background:linear-gradient(115deg,#f6dfa0,#dcb452 60%,#c2963a);color:#231a04;box-shadow:0 5px 0 #8f6d22,0 14px 22px #0005;transition:transform .12s}.mk:active{transform:translateY(4px);box-shadow:0 1px 0 #8f6d22}.mk img{height:76px;filter:drop-shadow(0 8px 6px #0005);transform:rotate(-5deg)}.mk span{flex:1;font-size:14.5px;line-height:1.3}.mk b{display:block;font:700 21px/1.15 Sora,Inter,sans-serif}.mk svg{width:26px;flex:none}
+.mk{position:relative;display:flex;align-items:center;gap:12px;min-height:88px;padding:14px 18px;border-radius:18px;background:linear-gradient(115deg,#f6dfa0,#dcb452 60%,#c2963a);color:#231a04;box-shadow:0 5px 0 #8f6d22,0 14px 22px #0005;transition:transform .12s}.mk:active{transform:translateY(4px);box-shadow:0 1px 0 #8f6d22}.mk img{height:76px;filter:drop-shadow(0 8px 6px #0005);transform:rotate(-5deg)}.mk span{flex:1;font-size:14.5px;line-height:1.3}.mk b{display:block;font:700 21px/1.15 Sora,Inter,sans-serif}.mk svg{width:26px;flex:none}
 @media(min-width:900px){.hero .w{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;column-gap:20px}.stage{height:470px;margin:0}.ring{scale:1.15}}
 </style>
 <div class="hero"><div class="w">
 <div class="tx"><h1>Direto da indústria para a sua loja</h1>
 <div class="fd"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6.5"/><path d="m14 14 6 6"/></svg><input class="qs" id="q" type="search" placeholder="Digite o produto ou a indústria" aria-label="Buscar produto ou indústria" autocomplete="off"><div class="sg"></div></div>
 <div class="tw2"><a href="#industrias"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 28V13l8 5v-5l8 5V5h6v23zM8 23h3M15 23h3M22 23h3"/></svg><span><b>Por indústria</b>Veja as 12 parceiras</span></a><a href="#produtos"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h10v10H4zM18 4h10v10H18zM4 18h10v10H4zM18 18h10v10H18z"/></svg><span><b>Por produto</b>Areia, tapete, shampoo</span></a></div>
-<a class="mk" href="#marca"><img src="cut/bio.webp" alt=""><span><b>Private Label</b>Sua marca própria, produzida pela indústria</span><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13h16M14 6l7 7-7 7"/></svg></a></div>
+<a class="mk" href="#marca"><span><b>Private Label</b>Sua marca própria, produzida pela indústria</span><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13h16M14 6l7 7-7 7"/></svg></a></div>
 <div class="stage" id="stage" role="group" aria-label="Indústrias parceiras, arraste para girar"><div class="ring" id="ring"></div></div>
 </div></div>
 
@@ -88,12 +88,12 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;
 <style>
 .bn{width:min(100%,560px);min-height:210px;border-radius:22px;color:#fff;padding:22px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:var(--c);box-shadow:0 14px 24px #0a1a332e}
 .bn h3{font-size:22px;max-width:62%}.bn p{max-width:58%;font-size:14.5px}.bn .btn{margin-top:auto}.bn img{position:absolute;right:10px;bottom:14px;max-width:38%;max-height:165px;filter:drop-shadow(0 16px 10px #0005);animation:fl 4s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-9px) rotate(2deg)}}
-.row.b>*{width:min(88vw,560px)}
+.bn.sf h3,.bn.sf p{max-width:100%}.row.b>*{width:min(88vw,560px)}
 </style>
 <div class="sec"><div class="row b" id="bn">
 <a class="bn" style="--c:#0b6d8f" href="#kits"><h3>Kits prontos Pet Clean</h3><p>34 combinações para e-commerce, a partir de <b data-px="kit"></b> o kit no Distribuidor.</p><span class="btn">Ver kits</span><img src="cut/kit.webp" alt=""></a>
 <a class="bn" style="--c:#a51d23" href="#ind-greatpets"><h3>Tapete X-Dry a partir de <span data-px="xdry"></span></h3><p>Great Pets, 80x60 com 30 unidades, na tabela Distribuidor FOB, sem IPI.</p><span class="btn">Abrir Great Pets</span><img src="cut/tapete.webp" alt=""></a>
-<a class="bn" style="--c:#17386b" href="#marca"><h3>Sua marca, feita na indústria</h3><p>Ração, shampoo, petisco, suplemento e importados com o seu rótulo.</p><span class="btn">Conhecer o Private Label</span><img src="cut/bio.webp" alt=""></a>
+<a class="bn sf" style="--c:#17386b" href="#marca"><h3>Sua marca, feita na indústria</h3><p>Ração, shampoo, petisco, suplemento e importados com o seu rótulo.</p><span class="btn">Conhecer o Private Label</span></a>
 <a class="bn" style="--c:#8f3420" href="#ind-plastpet"><h3>PlastPet para a loja toda</h3><p>Casinhas, transporte e comedouros. Itens a partir de <b data-px="plast"></b>.</p><span class="btn">Abrir PlastPet</span><img src="cut/casa.webp" alt=""></a>
 </div></div>
 
@@ -158,7 +158,7 @@ dialog{border:0;border-radius:24px;padding:20px;width:min(94vw,460px);max-height
 <nav class="nav" id="nav"><a href="#inicio">Início</a><a href="#industrias">Indústrias</a><a href="#produtos">Produtos</a><a href="#pedido">Pedido</a><a href="#cadastro">Cadastro</a></nav>
 <dialog id="dg"><button class="x" type="button" aria-label="Fechar">×</button><div id="db"></div></dialog>
 
-<script>const BUILD="20261227133000";</script>
+<script>const BUILD="20261227134200";</script>
 <script src="leitor-pedido.js" defer></script>
 <script src="app.js" defer></script>
 </body></html>
