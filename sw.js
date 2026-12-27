@@ -1,5 +1,5 @@
 /* service worker simples: sempre busca a versão mais nova; se estiver sem internet, usa a última salva */
-const C="petpro-v1";
+const C="petpro-v2";
 self.addEventListener("install",e=>self.skipWaiting());
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||new URL(r.url).origin!==location.origin)return;
