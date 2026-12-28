@@ -16,3 +16,13 @@
   from = "/pedidos"
   to = "/index.html"
   status = 200
+
+[[redirects]]
+  from = "/atacado"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/capa.jpg"
+  to = "/capa-3d.jpg"
+  status = 200
