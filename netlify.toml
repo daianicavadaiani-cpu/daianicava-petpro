@@ -24,5 +24,15 @@
 
 [[redirects]]
   from = "/capa.jpg"
-  to = "/capa-3d.jpg"
+  to = "/capa-industrias.jpg"
+  status = 200
+
+[[redirects]]
+  from = "/capa-3d.jpg"
+  to = "/capa-industrias.jpg"
+  status = 200
+
+[[redirects]]
+  from = "/industrias"
+  to = "/index.html"
   status = 200
