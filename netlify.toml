@@ -11,3 +11,8 @@
   for = "/sw.js"
   [headers.values]
     Cache-Control = "no-cache"
+
+[[redirects]]
+  from = "/pedidos"
+  to = "/index.html"
+  status = 200
